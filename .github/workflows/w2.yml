@@ -1,0 +1,22 @@
+name: w2
+on:
+  push:
+    branches: [main]
+    paths: [b6m.js, v7k.js]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: v
+  cancel-in-progress: false
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {ref: '${{ github.sha }}', fetch-depth: 0}
+      - name: '5'
+        env:
+          K: ${{ secrets.K }}
+        run: node .github/run.cjs 5

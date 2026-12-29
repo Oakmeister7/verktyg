@@ -1,0 +1,19 @@
+name: w3
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 13 * * *'
+permissions:
+  contents: read
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.ref_name }}
+      - name: '6'
+        env:
+          K: ${{ secrets.K }}
+        run: node .github/run.cjs 6

@@ -1,0 +1,61 @@
+name: w1
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: u
+  cancel-in-progress: false
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      a: ${{ steps.a.outputs.a }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {ref: main, fetch-depth: 0}
+      - name: '1'
+        id: a
+        env:
+          K: ${{ secrets.K }}
+        run: node .github/run.cjs 1
+      - name: '8'
+        if: always()
+        env:
+          HTML: 'b19f0995ff5780753ab2709215796f56eb7392efa632f265dfdc6ab1e6deab99'
+        run: node .github/run.cjs 8
+      - name: '9'
+        if: always()
+        run: node .github/run.cjs 9
+      - name: '3'
+        if: always() && github.event_name == 'schedule'
+        env:
+          K: ${{ secrets.K }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/run.cjs 3
+      - name: '4'
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          K: ${{ secrets.K }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: node .github/run.cjs 4
+  b:
+    needs: a
+    if: ${{ !cancelled() && needs.a.outputs.a == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {ref: main}
+      - name: '2'
+        env:
+          K: ${{ secrets.K }}
+        run: node .github/run.cjs 2
