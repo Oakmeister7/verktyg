@@ -98,7 +98,7 @@ async function execute() {
   }
 }
 
-const names = 'x4b g2x c4v n5z m9t f8r r2d j7p k3w q8h v7k b6m'.split(' ').map(s => s + '.js');
+const names = 'x4b g2x c4v n5z m9t f8r r2d j7p k3w q8h t2s h4n v7k b6m'.split(' ').map(s => s + '.js');
 const paths = new Set([...names, 'index.html', '.nojekyll', '.github/unit.bin', '.github/run.cjs',
   ...[1, 2, 3].map(i => '.github/workflows/w' + i + '.yml')]);
 

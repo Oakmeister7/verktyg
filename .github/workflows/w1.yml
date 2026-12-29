@@ -26,7 +26,7 @@ jobs:
       - name: '8'
         if: always()
         env:
-          HTML: '8927660278ece112f89116ec0c52d0b446452670188d2fa2ef6710b237de8774'
+          HTML: 'c9a031a9aa4c783794faa4c02fae85986edf79bb7ad1ccb1a431f28239115f81'
         run: node .github/run.cjs 8
       - name: '9'
         if: always()
